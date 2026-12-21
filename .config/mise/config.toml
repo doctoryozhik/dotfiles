@@ -37,7 +37,6 @@ exclude = [".git"]
 "~/.config/lazygit/config.yml" = { mode = "template" }
 "~/.config/gh-dash/config.yml" = { mode = "template" }
 "~/.config/starship.toml" = { mode = "template" }
-"~/.config/waveterm/settings.json" = { mode = "template" }
 
 [dotfiles]
 "~/.bashrc/activate" = { block = """
