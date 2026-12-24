@@ -57,7 +57,7 @@ SMOLVM_MACHINE_NAME = "smolbaby"
 BAT_THEME = "ansi"
 THEME = "{{ vars.theme }}"
 
-# Rename tokens
+# Rename tokens (because of SmolVM)
 OPENROUTER_API_KEY = "${AI_TOKEN:-}"
 
 # SHELL ALIASES ##############################################
@@ -80,7 +80,7 @@ run = [
   "nvim --headless '+Lazy! sync' +qa",
   "mise skills sync --dir ~/.omp/agent/skills --prune",
   "touch ~/.config/fnox/config.local.toml",
-  "getnf -i 'AdwaitaMono,FantasqueSansMono,GeistMono,JetBrainsMono,Monaspace'",
+  "getnf -i AdwaitaMono",
 ]
 
 [tasks."smolvm:shell"]
@@ -118,14 +118,6 @@ description = "Delete decrypted kagi temp file from RAM"
 run = 'shred -u "$XDG_RUNTIME_DIR/kagi"'
 
 # SOFTWARE #####################################################
-
-[bootstrap.linux.systemd.units.ollama]
-description = "Ollama Local AI Service"
-after = ["network.target"]
-exec_start = "~/.local/bin/mise exec -- ollama serve"
-restart = "on-failure"
-restart_sec = "3"
-environment = { OLLAMA_HOST = "127.0.0.1:11434", OLLAMA_KEEP_ALIVE = "5m" }
 
 [bootstrap.packages]
 # System Packages (dnf) ----------------------------------------
@@ -227,7 +219,7 @@ git-cliff = "latest"                   # changelog generator from conventional c
 git-town = "latest"                    # generic, high-level git workflow engine
 communique = "latest"                  # editorialized release notes powered by AI by jdx
 gitleaks = "latest"                    # detect secrets and passwords in git repos
-jactionlint = "latest"                 # static checker for github actions workflows
+arbitre = "latest"                     # static checker for github actions workflows
 zizmor = "latest"                      # static analysis tool for github actions
 git-filter-repo = "latest"             # rewrite git history without filter-branch tears
 "aqua:tummychow/git-absorb" = "latest" # git commit --fixup made easy
@@ -300,15 +292,12 @@ cosign = "latest"                                 # container signing and verifi
 
 # AI agents & Isolation -----------------------------------------
 oh-my-pi = { version = "latest", rename_exe = "omp" } # pi with batteries included
-ollama = "latest"                                     # we love lamas!
 "aqua:smol-machines/smolvm" = "latest"                # microvm sandbox runtime
 
 # Fun -----------------------------------------------------------
 fastfetch = "latest"               # system info, for flexing your specs in screenshots
 onefetch = "latest"                # git repo fetcher, turns project stats into ascii flex
 "aqua:svenstaro/genact" = "latest" # nonsense activity generator, turns your screen into a hollywood hacker simulation
-"cargo:pipes-rs" = "latest"        # over-engineered animated 3d pipes screensaver in rust
-"cargo:ttyper" = "latest"          # terminal typing test with real-time wpm and accuracy charts
 "github:yannjor/krabby" = "latest" # crisp ansi pokemon pixel-art sprites with shinies and stats
 "github:Veirt/weathr" = "latest"   # terminal weather app, because opening a browser is too much effort
 
@@ -362,10 +351,8 @@ google-java-format = "latest" # java code formatter
 kotlin = "latest"             # modern expressive language targeting jvm and android
 ktlint = "latest"             # kotlin linter and formatter
 
-# Flutter & Android -----------------------------------------
-flutter = "latest"     # multi-platform ui toolkit by google
-fluttergen = "latest"  # flutter code generator
-android-sdk = "latest" # sdkmanager, avdmanager, cmdline-tools
+# Android --------------------------------------------------
+android-sdk = "latest" # sdkmanager, avdmanager, cmdline-tools, adb
 
 # Clojure --------------------------------------------------
 clojure = "latest"                                                                                    # goat
