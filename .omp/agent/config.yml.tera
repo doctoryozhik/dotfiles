@@ -39,6 +39,8 @@ security:
   enabled: true
 
 # TOOLS & FEATURES ###############################################
+github:
+  enabled: false
 browser:
   headless: false
 astGrep:

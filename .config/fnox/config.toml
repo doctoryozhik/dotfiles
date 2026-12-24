@@ -14,5 +14,4 @@ service = "fnox"
 
 [secrets]
 AI_TOKEN     = { value = "AI_TOKEN", env = true }
-GITHUB_TOKEN = { value = "GITHUB_RATE_LIMIT_TOKEN", env = true }
-GH_TOKEN     = { value = "GH_TOKEN" }
+MISE_GITHUB_TOKEN = { value = "MISE_GITHUB_TOKEN", env = true }

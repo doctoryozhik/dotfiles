@@ -35,7 +35,6 @@ exclude = [".git"]
 "~/.config/delta/config" = { mode = "template" }
 "~/.config/eilmeldung/config.toml" = { mode = "template" }
 "~/.config/lazygit/config.yml" = { mode = "template" }
-"~/.config/gh-dash/config.yml" = { mode = "template" }
 "~/.config/starship.toml" = { mode = "template" }
 
 [dotfiles]
@@ -68,7 +67,6 @@ l = "eza -al"
 nv = "nvim"
 gst = "git status"
 lg = "lazygit"
-ghd = "gh-dash"
 ff = "fastfetch"
 kate = "flatpak run org.kde.kate"
 yt-a = "yt-dlp -f 250 -x --audio-format opus --restrict-filenames"
@@ -220,7 +218,6 @@ restic = "latest"               # based backups
 # Git & Version Control ---------------------------------------
 jj = "latest"                          # old friend, in case we need to do a risky git operation
 git-lfs = "latest"                     # git extension for versioning large files
-gh = "latest"                          # github cli, for avoiding the website
 lazygit = "latest"                     # git tui, for avoiding git
 delta = "latest"                       # git diff pager that makes diffs look intentional
 prek = "latest"                        # drop-in fast pre-commit runner in rust
@@ -233,9 +230,7 @@ gitleaks = "latest"                    # detect secrets and passwords in git rep
 jactionlint = "latest"                 # static checker for github actions workflows
 zizmor = "latest"                      # static analysis tool for github actions
 git-filter-repo = "latest"             # rewrite git history without filter-branch tears
-wait-for-gh-rate-limit = "latest"      # wait for github rate limits to reset by jdx
 "aqua:tummychow/git-absorb" = "latest" # git commit --fixup made easy
-"aqua:dlvhdr/gh-dash" = "latest"       # github tui
 
 # System & Monitoring & CI ------------------------------------------
 bottom = "latest"                 # system monitor, htop's cooler cousin

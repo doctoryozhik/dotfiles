@@ -5,6 +5,8 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
 -- Mouse ##################################################
+config.mouse_wheel_scrolls_tabs = false
+
 config.mouse_bindings = {
 	{
 		event = { Up = { streak = 1, button = "Left" } },
